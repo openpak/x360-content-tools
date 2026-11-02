@@ -1,10 +1,8 @@
 # Notes: x360-content-tools
 
-## Status
+## Fork
 
-This is OpenPak's fork of [Velocity](https://github.com/hetelek/Velocity). Integration notes are in [OPENPAK.md](../OPENPAK.md). Its status line reads:
-
-> The fork has not yet been built or qualified for OpenPak packages.
+This is OpenPak's fork of [Velocity](https://github.com/hetelek/Velocity). Integration notes are in [OPENPAK.md](../OPENPAK.md).
 
 ## Upstream
 

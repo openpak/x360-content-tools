@@ -17,4 +17,3 @@ Initial integration work:
 
 Creating a container does not establish executable trust or a working native
 Store purchase/download flow. Those are separate integration requirements.
-The fork has not yet been built or qualified for OpenPak packages.
