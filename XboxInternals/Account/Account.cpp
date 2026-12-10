@@ -1,5 +1,21 @@
 #include "Account.h"
 
+#include <cstdlib>
+#include <cctype>
+static bool loadAccountKeyFromEnv(const char *envName, BYTE out[0x10]) {
+    const char *raw = std::getenv(envName);
+    if (!raw) return false;
+    std::string hex;
+    for (const char *p = raw; *p; ++p) {
+        if (std::isxdigit(static_cast<unsigned char>(*p))) hex.push_back(*p);
+    }
+    if (hex.size() != 32) return false;
+    for (size_t i = 0; i < 16; ++i) {
+        out[i] = static_cast<BYTE>(std::strtoul(hex.substr(i * 2, 2).c_str(), nullptr, 16));
+    }
+    return true;
+}
+
 Account::Account(std::string path, bool decrypt, ConsoleType type) : ioPassedIn(false),
     decrypt(decrypt), path(path), type(type)
 {
@@ -206,10 +222,10 @@ void Account::decryptAccount(std::string encryptedPath, std::string *outPath, Co
     auto hmacSha1 = Botan::MessageAuthenticationCode::create_or_throw("HMAC(SHA-1)");
 
     // set the hmac-sha1 key
-    if (type == Retail)
-        hmacSha1->set_key(RETAIL_KEY, 0x10);
-    else
-        hmacSha1->set_key(DEVKIT_KEY, 0x10);
+    BYTE hmacKey[0x10] = {0};
+    if (!loadAccountKeyFromEnv(type == Retail ? "X360_RETAIL_KEY" : "X360_DEVKIT_KEY", hmacKey))
+        throw std::string(type == Retail ? "Account: X360_RETAIL_KEY not configured.\n" : "Account: X360_DEVKIT_KEY not configured.\n");
+    hmacSha1->set_key(hmacKey, 0x10);
 
     // calculate the hmac
     hmacSha1->update(hmacHash, 0x10);
@@ -283,10 +299,10 @@ void Account::encryptAccount(std::string decryptedPath, ConsoleType type, std::s
     auto hmacSha1 = Botan::MessageAuthenticationCode::create_or_throw("HMAC(SHA-1)");
 
     // set the hmac-sha1 key
-    if (type == Retail)
-        hmacSha1->set_key(RETAIL_KEY, 0x10);
-    else
-        hmacSha1->set_key(DEVKIT_KEY, 0x10);
+    BYTE hmacKey[0x10] = {0};
+    if (!loadAccountKeyFromEnv(type == Retail ? "X360_RETAIL_KEY" : "X360_DEVKIT_KEY", hmacKey))
+        throw std::string(type == Retail ? "Account: X360_RETAIL_KEY not configured.\n" : "Account: X360_DEVKIT_KEY not configured.\n");
+    hmacSha1->set_key(hmacKey, 0x10);
 
     // hash the confounder and decrypted data
     BYTE hmacHash[0x14];
