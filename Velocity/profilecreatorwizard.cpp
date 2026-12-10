@@ -139,7 +139,7 @@ void ProfileCreatorWizard::onFinished(int status)
         dashGpd.WriteSettingEntry(dashGpd.gamerPictureKey);
 
         // if the avatar type is female, then we must change the avatar info setting
-        if (ui->rdiFemale->isChecked())
+        if (ui->rdiFemale->isChecked() && ___femaleAvatar_bin_size > 0)
         {
             memcpy(dashGpd.avatarInformation.binaryData.data, ___femaleAvatar_bin, ___femaleAvatar_bin_size);
             dashGpd.avatarInformation.binaryData.length = ___femaleAvatar_bin_size;
