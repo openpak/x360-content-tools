@@ -31,8 +31,8 @@ macx {
 }
 else:unix {
     PLATFORM_BUILD_NAME = Unix
-    INCLUDEPATH += /usr/include/botan-3
-    LIBS += /usr/lib/libbotan-3.so.0
+    CONFIG += link_pkgconfig
+    PKGCONFIG += botan-3
 }
 
 TARGET = XboxInternals
