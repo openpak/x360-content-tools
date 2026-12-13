@@ -3,6 +3,10 @@
 Generated from git history on 2026-11-04. `git log` stays the source
 of truth; this file is the readable summary.
 
+## v1.0.3 — 2026-12-13
+
+- Replace the package and profile wizard illustrations with credited GNOME icons. Account pictures and file handling are unchanged.
+
 ## v1.0.1 — 2026-11-04
 
 - docs: README + protocol + deploy only; PRDs move to openpak/prds

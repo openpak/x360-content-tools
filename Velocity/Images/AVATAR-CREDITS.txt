@@ -1,0 +1,6 @@
+Unmodified Adwaita Legacy 48px icons by the GNOME Project (https://www.gnome.org/).
+Creative Commons Attribution-ShareAlike 3.0 US
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+profile creator.png = system-users.png
+packageAvatar.png = emblem-package.png
